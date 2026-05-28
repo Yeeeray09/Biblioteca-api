@@ -31,4 +31,13 @@ public class LibroService {
     public void deleteById(Long id) {
         libroRepository.deleteById(id);
     }
+    public Libro update(Long id, Libro libroActualizado) {
+    return libroRepository.findById(id).map(libro -> {
+        libro.setTitulo(libroActualizado.getTitulo());
+        libro.setIsbn(libroActualizado.getIsbn());
+        libro.setAnioPublicacion(libroActualizado.getAnioPublicacion());
+        return libroRepository.save(libro);
+    }).orElseThrow();
 }
+}
+
