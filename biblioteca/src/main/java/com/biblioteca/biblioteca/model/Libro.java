@@ -20,3 +20,7 @@ public class Libro {
     private String isbn;
     private Integer anioPublicacion;
 }
+
+@ManyToOne
+@JoinColumn(name = "autor_id")
+private Autor autor;
