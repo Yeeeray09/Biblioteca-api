@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.biblioteca.biblioteca.model.Libro;
@@ -46,6 +47,11 @@ public class LibroController {
         libroService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/buscar")
+    public List<Libro> buscar(@RequestParam(required = false) String titulo) {
+        return libroService.buscar(titulo);
+    }
+
     @PutMapping("/{id}")
 public ResponseEntity<Libro> update(@PathVariable Long id, @RequestBody Libro libro) {
     return ResponseEntity.ok(libroService.update(id, libro));

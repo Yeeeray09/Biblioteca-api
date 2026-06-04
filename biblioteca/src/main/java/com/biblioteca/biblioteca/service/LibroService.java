@@ -39,5 +39,13 @@ public class LibroService {
         return libroRepository.save(libro);
     }).orElseThrow();
 }
+
+    public List<Libro> buscar(String titulo) {
+        if (titulo != null && !titulo.isEmpty()) {
+            return libroRepository.findByTituloContainingIgnoreCase(titulo);
+        }
+        return libroRepository.findAll();
+    }
+
 }
 
